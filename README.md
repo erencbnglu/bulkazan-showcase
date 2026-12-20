@@ -17,15 +17,15 @@ Kupon dağıtan bir oyun, mağaza için doğrudan maliyettir. Sonucun tarayıcı
 
 ### Sunucu otoritesi
 
-Oyunun kurulumu ve sonucu sunucuda belirlenir. Tarayıcı yalnızca ziyaretçinin seçimini iletir, sonucu belirleyemez.
+Oyunun kurulumu ve sonucu sunucuda, kriptografik rastgelelikle belirlenir. Tarayıcı yalnızca ziyaretçinin seçimini iletir, sonucu belirleyemez.
 
 ### Eşzamanlılık kontrolü
 
-Kupon sınırı, kampanya satırı kilitlenerek tek veritabanı işleminde denetlenir. Aynı anda 200 talep gönderilen testte sınır aşılmadı.
+Kupon sınırı, kampanya satırı `SELECT ... FOR UPDATE` ile kilitlenerek tek veritabanı işleminde denetlenir. Aynı anda 200 talep gönderilen testte sınır aşılmadı.
 
 ### Suistimal koruması
 
-Hesap, e-posta, cihaz ve ağ düzeyindeki kurallar birlikte çalışır. Geçici e-posta adresleri reddedilir, her kupon tek kullanımlıktır. Sınırlar, aynı mobil ağı paylaşan gerçek müşterileri engellemeyecek şekilde tasarlandı.
+Hesap, e-posta, cihaz ve ağ düzeyindeki kurallar birlikte çalışır. Cihaz ve ağ kimlikleri HMAC-SHA256 özetiyle karşılaştırılır. Sınırlar, aynı mobil ağı paylaşan gerçek müşterileri engellemeyecek şekilde tasarlandı.
 
 ### Performans
 
